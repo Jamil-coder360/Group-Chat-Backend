@@ -5,7 +5,7 @@ import notificationService from './notification.service.js';
 import sendResponse from '../../utils/sendResponse.js';
 
 const getNotification = catchAsync(async (req: Request, res: Response) => {
-  const result = await notificationService.getNotification(req?.user?.userId);
+  const result = await notificationService.getNotification(req.user!.id);
   sendResponse(res, {
     statusCode: httpStatus.OK,
     success: true,
@@ -15,7 +15,7 @@ const getNotification = catchAsync(async (req: Request, res: Response) => {
 });
 
 const readNotification = catchAsync(async (req: Request, res: Response) => {
-  const result = await notificationService.readNotification(req?.user?.userId);
+  const result = await notificationService.readNotification(req.user!.id);
   sendResponse(res, {
     statusCode: httpStatus.OK,
     success: true,
@@ -26,7 +26,7 @@ const readNotification = catchAsync(async (req: Request, res: Response) => {
 
 const deleteNotification = catchAsync(async (req: Request, res: Response) => {
   const result = await notificationService.deleteNotification(
-    req?.user?.userId,
+    req.user!.id,
   );
   sendResponse(res, {
     statusCode: httpStatus.OK,

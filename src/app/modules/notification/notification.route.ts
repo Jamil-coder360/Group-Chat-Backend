@@ -1,8 +1,9 @@
 import { Router } from "express";
 import { notificationController } from "./notification.controller";
+import auth from "../../midleware/auth";
 
 const router:Router=Router();
-router.patch('/', notificationController.readNotification);
-router.delete('/', notificationController.deleteNotification);
-router.get('/', notificationController.getNotification);
+router.patch('/', auth(), notificationController.readNotification);
+router.delete('/', auth(), notificationController.deleteNotification);
+router.get('/', auth(), notificationController.getNotification);
 export const notificationRoute = router
