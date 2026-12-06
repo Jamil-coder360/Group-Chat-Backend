@@ -28,7 +28,7 @@ const options: swaggerJsdoc.Options = {
         description: "Local Development",
       },
       {
-        url: process.env.API_BASE_URL || "https://socket-server-4lmv.onrender.com/api/v1",
+        url: process.env.API_BASE_URL || "https://group-chat-seven-amber.vercel.app/api/v1",
         description: "Production Server",
       },
     ],
