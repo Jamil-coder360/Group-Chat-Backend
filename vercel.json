@@ -3,20 +3,8 @@
   "version": 2,
   "rewrites": [
     {
-      "source": "/docs",
-      "destination": "/api"
-    },
-    {
-      "source": "/docs/(.*)",
-      "destination": "/api"
-    },
-    {
-      "source": "/api/(.*)",
-      "destination": "/api"
-    },
-    {
       "source": "/(.*)",
-      "destination": "/api"
+      "destination": "/api?__originalPath=/$1"
     }
   ]
 }
