@@ -3,6 +3,7 @@ import type { Request, Response } from "express";
 import chatService from "./chat.service";
 import catchAsync from "../../utils/catchAsync";
 import sendResponse from "../../utils/sendResponse";
+import { getIO } from "../../../socket.app";
 
 const httpStatus = require("http-status").default;
 
@@ -72,6 +73,34 @@ const sendMessage = catchAsync(
     });
   }
 );
+
+// const sendMessage = catchAsync(
+//   async (req: Request, res: Response) => {
+//     const { text, imgUrl } = req.body;
+//     const chatId = req.params.chatId as string;
+//     const senderId = req.user!.id as string;
+
+//     // Save message in database
+//     const result = await chatService.sendMessage(
+//       chatId,
+//       senderId,
+//       text,
+//       imgUrl
+//     );
+
+//     // Emit real-time message to receiver
+//     const io = getIO();
+
+//     io.to(result.reciverId).emit("newMessage", result);
+
+//     sendResponse(res, {
+//       statusCode: httpStatus.CREATED,
+//       success: true,
+//       message: "Message sent successfully",
+//       data: result,
+//     });
+//   }
+// );
 
 const markMessagesAsSeen = catchAsync(
   async (req: Request, res: Response) => {

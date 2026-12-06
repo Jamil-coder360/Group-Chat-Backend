@@ -44,6 +44,29 @@ const sendMessage = (0, catchAsync_1.default)(async (req, res) => {
         data: result,
     });
 });
+// const sendMessage = catchAsync(
+//   async (req: Request, res: Response) => {
+//     const { text, imgUrl } = req.body;
+//     const chatId = req.params.chatId as string;
+//     const senderId = req.user!.id as string;
+//     // Save message in database
+//     const result = await chatService.sendMessage(
+//       chatId,
+//       senderId,
+//       text,
+//       imgUrl
+//     );
+//     // Emit real-time message to receiver
+//     const io = getIO();
+//     io.to(result.reciverId).emit("newMessage", result);
+//     sendResponse(res, {
+//       statusCode: httpStatus.CREATED,
+//       success: true,
+//       message: "Message sent successfully",
+//       data: result,
+//     });
+//   }
+// );
 const markMessagesAsSeen = (0, catchAsync_1.default)(async (req, res) => {
     const result = await chat_service_1.default.markMessagesAsSeen(req.params.chatId, req.user.id);
     (0, sendResponse_1.default)(res, {

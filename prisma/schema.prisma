@@ -46,6 +46,8 @@ model User {
   notification  Notification[]
   deviceHistory DeviceHistory[]
   participant  Participant[]
+  memberships  GroupMember[]
+  groupsCreated Group[]      @relation("GroupCreator")
   sender Message[] @relation("sentMessage")
   reciver Message[] @relation("reciveMessage")
 }
@@ -116,18 +118,45 @@ model Participant {
 
 model Message{
   id String @id @default(auto()) @map("_id") @db.ObjectId
-  chatId String @db.ObjectId
+  chatId String? @db.ObjectId
+  groupId   String?      @db.ObjectId
   text String?
+  type MessageType @default(TEXT)
   imgUrl String?
   isSeen Boolean @default(false)
-  reciverId String @db.ObjectId
+  reciverId String?   @db.ObjectId
   senderId  String @db.ObjectId
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-   chat  Chat @relation(fields: [chatId],references: [id])
-   reciver User @relation("reciveMessage",fields: [reciverId], references: [id])
+   chat  Chat? @relation(fields: [chatId],references: [id])
+   reciver User? @relation("reciveMessage",fields: [reciverId], references: [id])
    sender User @relation("sentMessage",fields: [senderId], references: [id])
+   group     Group?       @relation(fields: [groupId], references: [id], onDelete: Cascade)
+}
+
+model Group {
+  id         String        @id @default(auto()) @map("_id") @db.ObjectId
+  name       String
+  inviteCode String        @unique
+  createdBy  String        @db.ObjectId
+  createdAt  DateTime      @default(now())
+  creator    User          @relation("GroupCreator", fields: [createdBy], references: [id])
+  members    GroupMember[]
+  messages   Message[]
+}
+
+model GroupMember {
+  id       String   @id @default(auto()) @map("_id") @db.ObjectId
+  groupId  String   @db.ObjectId
+  userId   String   @db.ObjectId
+  role     groupRole     @default(MEMBER)
+  joinedAt DateTime @default(now())
+  group    Group    @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+@@unique([groupId, userId])
+@@index([userId])
 }
 
 enum Chat_Status {
@@ -147,4 +176,13 @@ enum Role {
   USER
   SUPERADMIN
   SubADMIN
+}
+enum groupRole {
+  ADMIN
+  MEMBER
+}
+
+enum MessageType {
+  TEXT
+  SYSTEM
 }
